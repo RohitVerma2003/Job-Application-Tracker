@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -12,27 +7,31 @@ datasource db {
   provider = "postgresql"
 }
 
-enum AuthProvider {
-  GOOGLE
-  EMAIL
-}
-
 model User {
-  id Int @id @default(autoincrement())
-  name String
-  email String @unique
-  password String?
-  is_verified Boolean @default(false)
+  id                 Int          @id @default(autoincrement())
+  name               String
+  email              String       @unique
+  password           String?
+  is_verified        Boolean      @default(false)
   verification_token Int
-  auth_provider AuthProvider @default(EMAIL)
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
+  auth_provider      AuthProvider @default(EMAIL)
+  created_at         DateTime     @default(now())
+  updated_at         DateTime     @default(now())
+
+   @@map("users")
 }
 
 model TempUser {
-  name String
-  email String @unique
-  password String?
+  name               String
+  email              String   @unique
+  password           String?
   verification_token Int
-  created_at DateTime @default(now())
+  created_at         DateTime @default(now())
+
+   @@map("tempuser")
+}
+
+enum AuthProvider {
+  GOOGLE
+  EMAIL
 }
